@@ -8,11 +8,12 @@ After a while we did separate out some tweaks. This tweak is often used in conju
 
 # Current effect
 - Changes epic converter size to footprint of an AFUS.
-- Adds Epic Metal extractor (costly to keep functioning tho -500 E/s)
-- Adds Epic Geothermal powerplant with shield. (Stargate Atlantis style)
+- Adds Epic Metal extractor: 40 metal/s on a 2.3 spot (30.8 flat via `makesMetal` + the T2's own spot extraction; only while on and while its 300 E/s upkeep is paid), built by the T2 constructors (ack/aca/acv). Placed on a T2 or T1 mex it acts as an upgrade (BAR's UI accepts it there and the Mex Upgrade Reclaimer removes the old mex and refunds it); on an empty spot it is a direct build.
+- Eco multipliers are normalised to net 1.
+- Adds Epic Geothermal powerplant (8x T2 geo output = 10 000 E, 120k storage) with an Asylum-class plasma deflector (radius 947). (Stargate Atlantis style)
 - Adds Epic construction turret 3000BP, 2000 reclaim and 50% repair speed.
 - Adds Legendary AFUS (MAX 1 per player)
-- Adds Legendary Energy Converter (converts 30,000 energy into 750 metal/s, limit 5, cloaked/stealthed, built from all T2 cons)
+- Adds Legendary Energy Converter `t3econv` (converts 30,000 energy into 750 metal/s, limit 5, cloaked/stealthed, no radar/sonar, built from all T2 cons)
 - Adds Roomba (epic battlefield vacuum, 4000 BP, speed 290, built from T3 air plants)
 - EMP silo stockpile limited to 5 (armemp / cortrem / legperdition)
 - Behemoths x2.5 price, legion mech x1.5
@@ -23,6 +24,13 @@ After a while we did separate out some tweaks. This tweak is often used in conju
 - All transports are 33% slower
 - Base builders reclaim at 2/3 and repair at 50% of their build power
 - On lava maps commanders don't auto-heal
+
+## 5.5
+ - Epic Metal Extractor (`t3mmex`) reworked: **40 metal/s on a 2.3 spot** — 30.8 flat via `makesMetal` (only while turned on and while its **300 E/s** upkeep is paid) plus the T2's own extraction (0.004 × spot = 9.2 on a 2.3 spot, 18.4 on a 4.6 spot), so 40 on 2.3 spots and 49.2 on 4.6 spots (was 16× spot-dependent extraction, i.e. 36.8 / 73.6 m/s, for 500 E/s). `extractsmetal` must equal the T2's value (and the unit is `stealth`, like the Epic Fusion) because BAR's UI snap widget only accepts a mex-on-mex as an upgrade when the new one is at least as strong. Costs 2 400 metal / 47 385 energy (+25% / +95% vs the old 1 920 / 24 300). It is built by the T2 constructors (ack / aca / acv). Placed on a T2 mex it works as an **upgrade**: BAR's UI snap widget accepts it there (equal extraction strength + `stealth` = "special" extractor) and the Mex Upgrade Reclaimer removes the T2 and refunds its metal when the T3 finishes. An attempt to make the T2 mex the only builder was reverted — the engine turns builder units into `CBuilder`, which never extracts, so the T2 mexes stopped producing metal. Land / shallow water only (4×4, like the T2).
+ - **Epic Geothermal Powerplant** (`armageot3` / `corageot3` / `legageot3`) rebalanced: output **12 500 → 10 000 E** (now 8x the T2 geo instead of 10x; it was exactly as metal-efficient as a T2 while building 3.8x faster per output), buildtime 88 000 → **95 000**; costs and storage unchanged. Its plasma deflector is now **Asylum-class** (`armgatet3` values: power 26 000, regen 208/s for 1 968 E/s, `intercepttype 999`) with a **947 radius** bubble (was a 6 700 / 69/s, radius 750, type-1 shield).
+ - Legendary Energy Converter renamed `legendaryenergyconverter` → **`t3econv`**; radar, sonar and seismic removed (no sensors on it), and dead keys dropped (`ic`/`icradius` are read by nothing, `autorepair` is not a Recoil UnitDef key, `decloakonfire` is meaningless without weapons) plus a redundant `mergeInPlace` after the deep copy. Stats unchanged.
+ - Also fixed: the Legion Epic Fusion tooltip is now actually set (`hasLegion` was an undefined global and always nil).
+ - Eco multipliers normalised to net 1.
 
 ## 5.4
  - Epic Fusion Reactors (`armafust3` / `corafust3` / `legafust3`) rebalanced: output is x8 and costs x7.2 and build time is x6 (compared to T2 AFUS), instead of the 15% output reduction which made the build time quite high compared to cost.
