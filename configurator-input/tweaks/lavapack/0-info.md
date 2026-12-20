@@ -8,7 +8,7 @@ After a while we did separate out some tweaks. This tweak is often used in conju
 
 # Current effect
 - Changes epic converter size to footprint of an AFUS.
-- Adds Epic Metal extractor: 40 metal/s on a 2.3 spot (30.8 flat via `makesMetal` + the T2's own spot extraction; only while on and while its 300 E/s upkeep is paid), built by the T2 constructors (ack/aca/acv). Placed on a T2 or T1 mex it acts as an upgrade (BAR's UI accepts it there and the Mex Upgrade Reclaimer removes the old mex and refunds it); on an empty spot it is a direct build.
+- Adds Epic Metal extractor: **40 metal/s on any spot** (flat via `makesMetal`, only while on and while its 400 E/s upkeep is paid), built by the T2 constructors (ack/aca/acv). Placed on a T2 or T1 mex it acts as an upgrade (BAR's UI accepts it there and the Mex Upgrade Reclaimer removes the old mex and refunds it); on an empty spot it is a direct build.
 - Eco multipliers are normalised to net 1.
 - Adds Epic Geothermal powerplant (8x T2 geo output = 10 000 E, 120k storage) with an Asylum-class plasma deflector (radius 947). (Stargate Atlantis style)
 - Adds Epic construction turret 3000BP, 2000 reclaim and 50% repair speed.
@@ -22,8 +22,12 @@ After a while we did separate out some tweaks. This tweak is often used in conju
 - T2 air of other races in experimental aircraft plant
 - Epic Fusion Reactors (armafust3/corafust3/legafust3): x8 output, x7.2 cost, x6 buildtime of their T2 Advanced Fusion
 - All transports are 33% slower
-- Base builders reclaim at 2/3 and repair at 50% of their build power
+- Base builders reclaim at 2/3 and repair at 50% of their build power, and don't block pathing
 - On lava maps commanders don't auto-heal
+
+## 5.6
+ - Epic Metal Extractor (`t3mmex`) is now **spot-independent**: 40 metal/s on a 2.15 spot and on a 4.3 spot alike (5.5 gave 39.4 / 48.0 because the T2's own extraction, 0.004 x spot, was added on top of the flat part; the earlier "2.3 spot" figures were a miscalculation, base spots are 2.15 and strong spots 4.3). The unit is a builder without build options, so the engine never extracts from it; `extractsmetal` and `stealth` stay in the def because BAR's UI reads them to accept it as an upgrade on a T2 mex. Build energy cost 47 385 → **33 170** (-30%), upkeep 300 → **400 E/s** (10 E per metal); metal cost (2 400) and placement are unchanged.
+ - Base builders (`armrespawn` / `correspawn` / `legnanotcbase`) no longer block pathing (`blocking = false`): units can walk through them.
 
 ## 5.5
  - Epic Metal Extractor (`t3mmex`) reworked: **40 metal/s on a 2.3 spot** — 30.8 flat via `makesMetal` (only while turned on and while its **300 E/s** upkeep is paid) plus the T2's own extraction (0.004 × spot = 9.2 on a 2.3 spot, 18.4 on a 4.6 spot), so 40 on 2.3 spots and 49.2 on 4.6 spots (was 16× spot-dependent extraction, i.e. 36.8 / 73.6 m/s, for 500 E/s). `extractsmetal` must equal the T2's value (and the unit is `stealth`, like the Epic Fusion) because BAR's UI snap widget only accepts a mex-on-mex as an upgrade when the new one is at least as strong. Costs 2 400 metal / 47 385 energy (+25% / +95% vs the old 1 920 / 24 300). It is built by the T2 constructors (ack / aca / acv). Placed on a T2 mex it works as an **upgrade**: BAR's UI snap widget accepts it there (equal extraction strength + `stealth` = "special" extractor) and the Mex Upgrade Reclaimer removes the T2 and refunds its metal when the T3 finishes. An attempt to make the T2 mex the only builder was reverted — the engine turns builder units into `CBuilder`, which never extracts, so the T2 mexes stopped producing metal. Land / shallow water only (4×4, like the T2).
