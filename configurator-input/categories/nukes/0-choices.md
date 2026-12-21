@@ -6,7 +6,7 @@ Things about nukes... they still can be buggy.
 One big expensive ICBM. Can't be stopped - if you have like 15-20M metal costs.
 
 ```effect
-!unit_restrictions_nonukes 1
+!unit_restrictions_nonukes 0
 @tweakdefs one-big-nuke
 ```
 

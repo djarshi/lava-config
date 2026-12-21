@@ -615,14 +615,14 @@
       "title": "Nukes",
       "column": "right",
       "info": "# Nukes\n\nThings about nukes... they still can be buggy.",
-      "choices": "# Nukes\n\nThings about nukes... they still can be buggy.\n\n## Just big expensive nuke\nOne big expensive ICBM. Can't be stopped - if you have like 15-20M metal costs.\n\n```effect\n!unit_restrictions_nonukes 1\n@tweakdefs one-big-nuke\n```\n\n## One nuke / anti-nuke\nOne Armada nuke each.\n\n```effect\n!unit_restrictions_nonukes 0\n@tweakdefs one-nuke-arm\n```\n\n## Both. Both is good\nOne big expensive ICBM + One Armada nuke each.\n\n```effect\n!unit_restrictions_nonukes 0\n@tweakdefs one-nuke-arm\n@tweakdefs one-big-nuke\n```\n\n## Definitely no nukes\nIt keeps being buggy if alot of nuke launchers. So off is a safe choice.\n\n```effect\n!unit_restrictions_nonukes 1\n```\n\n## Nukes allowed \nAre we sure here?\n```effect\n!unit_restrictions_nonukes 0\n```",
+      "choices": "# Nukes\n\nThings about nukes... they still can be buggy.\n\n## Just big expensive nuke\nOne big expensive ICBM. Can't be stopped - if you have like 15-20M metal costs.\n\n```effect\n!unit_restrictions_nonukes 0\n@tweakdefs one-big-nuke\n```\n\n## One nuke / anti-nuke\nOne Armada nuke each.\n\n```effect\n!unit_restrictions_nonukes 0\n@tweakdefs one-nuke-arm\n```\n\n## Both. Both is good\nOne big expensive ICBM + One Armada nuke each.\n\n```effect\n!unit_restrictions_nonukes 0\n@tweakdefs one-nuke-arm\n@tweakdefs one-big-nuke\n```\n\n## Definitely no nukes\nIt keeps being buggy if alot of nuke launchers. So off is a safe choice.\n\n```effect\n!unit_restrictions_nonukes 1\n```\n\n## Nukes allowed \nAre we sure here?\n```effect\n!unit_restrictions_nonukes 0\n```",
       "options": [
         {
           "slug": "just-big-expensive-nuke",
           "title": "Just big expensive nuke",
           "description": "One big expensive ICBM. Can't be stopped - if you have like 15-20M metal costs.",
           "effectLines": [
-            "!unit_restrictions_nonukes 1",
+            "!unit_restrictions_nonukes 0",
             "@tweakdefs one-big-nuke"
           ],
           "tweakRefs": [
