@@ -6,16 +6,24 @@ An end-game air overhaul by Tyleno. Reworks a roster of T4/experimental aircraft
 
 **Reworked aircraft**
 
-- **Apex Flying Epoch** (`armfepocht4`) — 125000 metal, 150000 hp, speed 36, radar 2700, cruise alt 180. Ferret missiles (range 1000, 2250 vs air), flak (range 850), heavy plasma (range 2450, 850 dmg + 850 vs air).
+- **Apex Flying Epoch** (`armfepocht4`) — 125000 metal, 150000 hp, speed 36, radar 2700, cruise alt 180. Ferret missiles (range 1000, 2250 vs air), flak (range 850), and two blue tachyon beam lances replacing the heavy/medium plasma (all five mounts kept): **Superheavy Tachyon Lance** (range 2450, 7500 dmg, 750 vs air, 1500 vs commanders, 4.5 s reload, 2500 E/shot) and **Tachyon Lance** (range 1350, 2400 dmg, 350 vs air, 600 vs commanders, 2 s reload, 600 E/shot).
 - **Grand Liche** (`armlichet4`, triple-salvo nuclear missile carrier) — 45000 metal, 700000 energy, 19000 hp, speed 180. Nuclear missile repurposed into a tracking MissileLauncher: range 850, burst 3, 15s reload, 800 AOE, 15000 dmg (3500 vs commanders, 2500 vs air).
-- **Black Hydra** (`corfblackhyt4`, apex aerial battle fortress) — 145000 metal, 170000 hp, speed 42, cruise alt 180. "Death Star Superlaser" beam (range 1400, 30000 dmg), heavy laser (1500 dmg), ferret missiles (750 vs air). Camerashake zeroed on all weapons.
+- **Black Hydra** (`corfblackhyt4`, apex aerial battle fortress) — 145000 metal, 170000 hp, speed 42, cruise alt 180. "Death Star Superlaser" beam (range 1400, 24000 dmg, perfect accuracy, single projectile), heavy laser (1500 dmg), ferret missiles (750 vs air). Camerashake zeroed on all weapons.
 - **Epic Dragon** (`corcrwt4`) — 75000 metal, 65000 hp, speed 105. Krow laser battery (12-round burst, 1500/2500 dmg), edragon missiles (225 vs air), kmaw gun (100 dmg).
 - **Laser Drone** (`cordrone`) — 400 hp; heat-ray weapon (range 650, 225 dmg).
 - **Drone Carrier** (`cordronecarryair`) — 30000 metal, 70000 hp, speed 40. Spawns up to 10 Laser Drones (5 starting), engagement range 1300, control radius 1100, spawn rate 6.
 - **Legion Rocket Siege Gunship** (`legmost3`) — 15000 metal, 18000 hp, speed 130. Heavy rocket (range 1050, 6-round burst, 500 dmg).
-- **Apex Tyrannus** (`legfortt4`) — 100000 metal, 200000 hp, speed 30, radar 2200, cruise alt 180. Triple plasma (range 1400, 1600 dmg), semiauto (range 900, fast 0.1 reload), AA missiles (range 1400, 300 vs air).
+- **Apex Tyrannus** (`legfortt4`) — 100000 metal, 200000 hp, speed 30, radar 2200, cruise alt 180. Triple plasma (range 1400, 1600 dmg, 270 vs air, accuracy 350 / spray 600), semiauto (range 900, fast 0.1 reload, 72 vs air), AA missiles (range 1400, 300 vs air). Tagged `T4AIR` (unit and weapon target categories) so it can engage the opposing experimental flagships.
+
+**T3 air labs and constructors:** the three T3 Aircraft Gantries (`armapt3` / `corapt3` / `legapt3`) are put back on every faction's T2 air, bot and vehicle constructors (`aca` / `ack` / `acv`; BAR itself no longer offers them, so without this the reworked aircraft are unreachable), and every T3 air factory gets all three T2 air constructors (`armaca` / `coraca` / `legaca`) in its build menu. Existing build options are preserved.
 
 **Other:** the Armada T3 Aircraft Plant (`armapt3`) borrows the Cortex T3 lab's (`corapt3`) model (`Units/CORAPT3.s3o`), script (`Units/CORAPT3.cob`), and collision volumes so it renders correctly.
+
+## 1.3.5
+- Apex Flying Epoch: both plasma weapon definitions are converted into blue large beam lasers — **Superheavy Tachyon Lance** (range 2450, 7500 dmg, 4.5 s reload, 2500 E/shot) and **Tachyon Lance** (range 1350, 2400 dmg, 2 s reload, 600 E/shot); all five mounts are retained.
+- Black Hydra: Death Star Superlaser damage 30000 → 24000; accuracy/spray zeroed, burst fixed to a single projectile, gravity and CEG tag cleared.
+- Apex Tyrannus: can now target the opposing T4 experimental aircraft (`T4AIR` added to its category and to the plasma / semiauto / AA missile target categories); plasma gets accuracy 350 and spray 600, anti-air damage trimmed (plasma 450 → 270, semiauto 120 → 72).
+- T3 air labs (`armapt3` / `corapt3` / `legapt3`) restored to the build menus of each faction's T2 air, bot and vehicle constructors (`aca` / `ack` / `acv`), and all three T2 air constructors (`armaca` / `coraca` / `legaca`) added to every T3 air factory (cross-faction). Both are idempotent: nothing is duplicated and existing build options stay. (Version number is Tyleno's; it follows 1.0 directly.)
 
 ## 1.0
 - Released as v1.0 (renamed from v0.10; no functional changes — same file, just the version bump to 1.0). Songi joins Tyleno as co-developer.
