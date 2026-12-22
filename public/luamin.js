@@ -2517,6 +2517,10 @@
     } else if (consume('(')) {
       base = parseExpectedExpression(flowContext);
       expect(')');
+      // Patched: remember that this prefix was parenthesised, so the code
+      // generator keeps the parentheses when the expression is used as the
+      // base of a call / member access, e.g. `(slot.def or ""):lower()`.
+      if (base) base.inParens = true;
     } else {
       return null;
     }
@@ -2960,7 +2964,12 @@
 			type == 'FunctionDeclaration' ||
 			type == 'TableConstructorExpression' ||
 			type == 'LogicalExpression' ||
-			type == 'StringLiteral'
+			type == 'StringLiteral' ||
+			// Patched: these cannot be followed by `:`/`.`/`[`/`(` without parentheses
+			type == 'UnaryExpression' ||
+			type == 'NumericLiteral' ||
+			type == 'BooleanLiteral' ||
+			type == 'NilLiteral'
 		);
 		if (needsParens) {
 			result += '(';
@@ -3095,12 +3104,12 @@
 
 		} else if (expressionType == 'TableCallExpression') {
 
-			result = formatExpression(expression.base) +
+			result = formatBase(expression.base) +
 				formatExpression(expression.arguments);
 
 		} else if (expressionType == 'StringCallExpression') {
 
-			result = formatExpression(expression.base) +
+			result = formatBase(expression.base) +
 				formatExpression(expression.argument);
 
 		} else if (expressionType == 'IndexExpression') {
