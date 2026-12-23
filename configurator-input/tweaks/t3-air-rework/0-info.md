@@ -6,7 +6,7 @@ An end-game air overhaul by Tyleno. Reworks a roster of T4/experimental aircraft
 
 **Reworked aircraft**
 
-- **Apex Flying Epoch** (`armfepocht4`) — 125000 metal, 150000 hp, speed 36, radar 2700, cruise alt 180. Ferret missiles (range 1000, 2250 vs air), flak (range 850), and two blue tachyon beam lances replacing the heavy/medium plasma (all five mounts kept): **Superheavy Tachyon Lance** (range 2450, 7500 dmg, 750 vs air, 1500 vs commanders, 4.5 s reload, 2500 E/shot) and **Tachyon Lance** (range 1350, 2400 dmg, 350 vs air, 600 vs commanders, 2 s reload, 600 E/shot).
+- **Apex Flying Epoch** (`armfepocht4`) — 125000 metal, 150000 hp, speed 36, radar 2700, cruise alt 180. Ferret missiles (range 1000, 2250 vs air), flak (range 850), and two blue tachyon beam lances replacing the heavy/medium plasma (all five mounts kept): **Superheavy Tachyon Lance** (range 1800, 7500 dmg, 750 vs air, 1500 vs commanders, 4.5 s reload, 2500 E/shot) and **Tachyon Lance** (range 1350, 2400 dmg, 350 vs air, 600 vs commanders, 2 s reload, 600 E/shot).
 - **Grand Liche** (`armlichet4`, triple-salvo nuclear missile carrier) — 45000 metal, 700000 energy, 19000 hp, speed 180. Nuclear missile repurposed into a tracking MissileLauncher: range 850, burst 3, 15s reload, 800 AOE, 15000 dmg (3500 vs commanders, 2500 vs air).
 - **Black Hydra** (`corfblackhyt4`, apex aerial battle fortress) — 145000 metal, 170000 hp, speed 42, cruise alt 180. "Death Star Superlaser" beam (range 1400, 24000 dmg, perfect accuracy, single projectile), heavy laser (1500 dmg), ferret missiles (750 vs air). Camerashake zeroed on all weapons.
 - **Epic Dragon** (`corcrwt4`) — 75000 metal, 65000 hp, speed 105. Krow laser battery (12-round burst, 1500/2500 dmg), edragon missiles (225 vs air), kmaw gun (100 dmg).
@@ -18,6 +18,9 @@ An end-game air overhaul by Tyleno. Reworks a roster of T4/experimental aircraft
 **T3 air labs and constructors:** the three T3 Aircraft Gantries (`armapt3` / `corapt3` / `legapt3`) are put back on every faction's T2 air, bot and vehicle constructors (`aca` / `ack` / `acv`; BAR itself no longer offers them, so without this the reworked aircraft are unreachable), and every T3 air factory gets all three T2 air constructors (`armaca` / `coraca` / `legaca`) in its build menu. Existing build options are preserved.
 
 **Other:** the Armada T3 Aircraft Plant (`armapt3`) borrows the Cortex T3 lab's (`corapt3`) model (`Units/CORAPT3.s3o`), script (`Units/CORAPT3.cob`), and collision volumes so it renders correctly.
+
+## 1.3.6
+- Apex Flying Epoch: Superheavy Tachyon Lance range 2450 → **1800** (the Tachyon Lance stays 1350). Only functional change vs 1.3.5.
 
 ## 1.3.5
 - Apex Flying Epoch: both plasma weapon definitions are converted into blue large beam lasers — **Superheavy Tachyon Lance** (range 2450, 7500 dmg, 4.5 s reload, 2500 E/shot) and **Tachyon Lance** (range 1350, 2400 dmg, 2 s reload, 600 E/shot); all five mounts are retained.
