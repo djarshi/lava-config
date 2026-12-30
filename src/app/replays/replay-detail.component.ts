@@ -15,6 +15,9 @@ import { TweakMatcherService, TweakMatch } from './tweak-matcher.service';
  *   🟢 Library (exact version)  — slot's firstComment matches a shipped version
  *   🟡 Library (version differs) — same tweak name, replay uses another version
  *   🔵 Other / map tweak         — not in our library (BAR built-in / community)
+ *
+ * Matched slots are additionally compared with the configurator's current
+ * (latest) version: same / changed (replay is behind) / newer (replay is ahead).
  */
 
 type SlotKind = 'tweakdefs' | 'tweakunits';
@@ -82,6 +85,18 @@ interface DetailState {
             <span class="rounded bg-zinc-500/15 px-2 py-1 font-semibold text-zinc-600 dark:text-zinc-300">
               {{ summary.unknown }} other
             </span>
+            @if (summary.matched) {
+              <span class="ml-1 pl-2 text-zinc-400 dark:text-zinc-500" title="Replay tweaks compared with the configurator's current versions">vs configurator:</span>
+              <span class="rounded bg-emerald-500/15 px-2 py-1 font-semibold text-emerald-600 dark:text-emerald-400" title="Replay uses the version the configurator emits now">
+                {{ summary.same }} same
+              </span>
+              <span class="rounded bg-amber-500/15 px-2 py-1 font-semibold text-amber-600 dark:text-amber-400" title="Replay uses an older version — the configurator has changes">
+                {{ summary.changed }} changed
+              </span>
+              <span class="rounded bg-sky-500/15 px-2 py-1 font-semibold text-sky-600 dark:text-sky-400" title="Replay uses a version newer than the configurator's">
+                {{ summary.newer }} newer
+              </span>
+            }
             <button type="button" class="lava-btn-ghost px-2.5 py-1 text-xs" (click)="copySettings()"
                     title="Copy every game setting (map options, multipliers, tweaks — everything) as !bset lines you can re-apply in the lobby">
               <i class="bi" [class.bi-clipboard-check-fill]="settingsCopied()" [class.bi-clipboard-plus]="!settingsCopied()"></i>
@@ -174,6 +189,23 @@ interface DetailState {
                         </span>
                       }
                     }
+                    @switch (s.match.compare) {
+                      @case ('same') {
+                        <span class="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600 dark:text-emerald-400" title="Same version the configurator emits">
+                          <i class="bi bi-check-lg"></i> same as configurator
+                        </span>
+                      }
+                      @case ('behind') {
+                        <span class="inline-flex items-center gap-1 rounded bg-amber-500/15 px-1.5 py-0.5 font-semibold text-amber-600 dark:text-amber-400" title="The configurator has a newer version of this tweak">
+                          <i class="bi bi-arrow-up-circle-fill"></i> changed — configurator has <span class="font-mono">v{{ s.match.latestLibraryVersion }}</span>
+                        </span>
+                      }
+                      @case ('ahead') {
+                        <span class="inline-flex items-center gap-1 rounded bg-sky-500/15 px-1.5 py-0.5 font-semibold text-sky-600 dark:text-sky-400" title="This replay used a version newer than the configurator's">
+                          <i class="bi bi-stars"></i> newer <span class="font-normal opacity-80">(configurator has <span class="font-mono">v{{ s.match.latestLibraryVersion }}</span>)</span>
+                        </span>
+                      }
+                    }
                   </div>
                 }
               </li>
@@ -218,12 +250,18 @@ export class ReplayDetailComponent {
   readonly slotsSummary = computed(() => {
     const ss = this.slots();
     let exact = 0, versionDiff = 0, unknown = 0;
+    let same = 0, changed = 0, newer = 0, matched = 0;
     for (const s of ss) {
       if (s.match.status === 'exact') exact++;
       else if (s.match.status === 'version-diff') versionDiff++;
       else unknown++;
+      if (s.match.compare === 'unknown') continue;
+      matched++;
+      if (s.match.compare === 'same') same++;
+      else if (s.match.compare === 'behind') changed++;
+      else newer++;
     }
-    return { exact, versionDiff, unknown };
+    return { exact, versionDiff, unknown, same, changed, newer, matched };
   });
 
   constructor() {

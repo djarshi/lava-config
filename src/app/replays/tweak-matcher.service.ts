@@ -23,6 +23,29 @@ import tweaksData from '../configurator-data/tweaks.json';
 
 export type MatchStatus = 'exact' | 'version-diff' | 'unknown';
 
+/**
+ * Replay version compared to the configurator's current (latest) version of
+ * the same tweak. The configurator always emits the latest library version,
+ * so this is what "has anything changed since this game?" boils down to:
+ *   same    — replay uses the version the configurator would emit now
+ *   behind  — replay uses an older version (configurator has changes)
+ *   ahead   — replay uses a version newer than the configurator's
+ *   unknown — tweak not in the library, or version not parseable
+ */
+export type LibCompare = 'same' | 'behind' | 'ahead' | 'unknown';
+
+/** Compare two dotted version strings numerically ("0.10" > "0.9"). */
+export function compareVersions(a: string, b: string): number {
+  const pa = a.split('.').map((x) => parseInt(x, 10));
+  const pb = b.split('.').map((x) => parseInt(x, 10));
+  const n = Math.max(pa.length, pb.length);
+  for (let i = 0; i < n; i++) {
+    const x = pa[i] ?? 0, y = pb[i] ?? 0;
+    if (x !== y) return x < y ? -1 : 1;
+  }
+  return 0;
+}
+
 export interface TweakMatch {
   status: MatchStatus;
   /** Library tweak folder name (e.g. "skyops"), if matched. */
@@ -33,6 +56,8 @@ export interface TweakMatch {
   replayVersion?: string;
   /** Latest library version (handy when status is version-diff). */
   latestLibraryVersion?: string;
+  /** Replay version vs the configurator's current version. */
+  compare: LibCompare;
 }
 
 interface LibVersion {
@@ -81,16 +106,18 @@ export class TweakMatcherService {
   /** Match a decoded slot's firstComment against the library. */
   match(firstComment: string): TweakMatch {
     const fc = (firstComment ?? '').trim();
-    if (!fc) return { status: 'unknown' };
+    if (!fc) return { status: 'unknown', compare: 'unknown' };
 
     const exact = this.byFirstComment.get(fc);
     if (exact) {
+      const latest = this.latestVersion(exact.name);
       return {
         status: 'exact',
         name: exact.name,
         libraryVersion: exact.version,
         replayVersion: this.extractVersion(fc) ?? exact.version,
-        latestLibraryVersion: this.latestVersion(exact.name),
+        latestLibraryVersion: latest,
+        compare: this.compareTo(exact.version, latest),
       };
     }
 
@@ -105,10 +132,11 @@ export class TweakMatcherService {
           name: entry.name,
           replayVersion: replayVer ?? undefined,
           latestLibraryVersion: latest,
+          compare: this.compareTo(replayVer, latest),
         };
       }
     }
-    return { status: 'unknown', replayVersion: this.extractVersion(fc) ?? undefined };
+    return { status: 'unknown', replayVersion: this.extractVersion(fc) ?? undefined, compare: 'unknown' as LibCompare };
   }
 
   /** All known library tweak names (for quick lookups / badges). */
@@ -118,6 +146,13 @@ export class TweakMatcherService {
 
   private latestVersion(name: string): string | undefined {
     return this.tweaks.find((t) => t.name === name)?.versions.at(-1)?.version;
+  }
+
+  /** Replay version vs the configurator's latest (unknown when either is missing). */
+  private compareTo(replayVersion: string | null | undefined, latest: string | undefined): LibCompare {
+    if (!replayVersion || !latest) return 'unknown';
+    const c = compareVersions(replayVersion, latest);
+    return c === 0 ? 'same' : c < 0 ? 'behind' : 'ahead';
   }
 
   /** Extract the version token, preferring explicit `vN.N` then dotted `N.N`.
