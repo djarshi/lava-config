@@ -8,8 +8,8 @@ Tyleno's rework of the T3/T4 and scavenger land units of all three factions: new
 
 - **Ratte** (`armrattet4`) — 40000 metal, 750000 energy, 110000 hp, speed 27. Heavy energy-fed plasma cannon: range 1050, 1500 dmg (400 vs commanders, 750 vs shields), 5 projectiles, 3000 E/shot.
 - **Epic Pawn** (`armpwt4`) — 6000 metal, 22000 hp, speed 105. EMG range 525, 0.17 s reload, 210 dmg, 100 E/shot. Wreck 3000 metal.
-- **Epic Tumbleweed** (`armvadert4`) — 12000 metal, 60000 hp, speed 45. Rolling bomb that detonates as an advanced fusion explosion.
-- **Leviathan** (`armsupermauser`, new) — T3 hover siege dreadnought built from the Flying Epoch def with the battleship's model/script: 18000 metal, 500000 energy, 40000 hp, speed 36. Two siege cannon mounts: range 2000, 6.5 s reload, 1950 dmg (2925 vs shields), 4000 E/shot. Wreck 8000 / heap 4000.
+- **Epic Tumbleweed** (`armvadert4`) — 12000 metal, 60000 hp, speed 45. Rolling bomb that detonates as an advanced fusion explosion; its self-destruct uses a copy of that explosion with 1.5× the area of effect (1920 → 2880) as its own weapon def `armvadert4_epicselfd` (falls back to the stock explosion if the definition can't be loaded).
+- **Leviathan** (`armsupermauser`, new) — T3 hover siege dreadnought built from the Flying Epoch def with the battleship's model/script: 18000 metal, 500000 energy, 40000 hp, speed 36. Two siege cannon mounts: range 1850, 6.5 s reload, 1950 dmg (2925 vs shields), 4000 E/shot. Wreck 8000 / heap 4000.
 - **Riot Titan** (`armbanthx`) — the heavy-shielded riot mech from the Riot Titan tweak, folded in (see that tweak's page for details).
 - **Epic Recluse** (`armsptkt4`) — rocket range 1150, 7.2 s reload, 750 dmg, overrange 1325.
 - **Mygalomorph** (`armmygalomorph`) — 38000 hp; plasma range 550 (125 / 65 dmg), lightning range 360 (35 dmg, spark range 90).
@@ -22,7 +22,7 @@ Tyleno's rework of the T3/T4 and scavenger land units of all three factions: new
 
 - **Vesuvius** (`corves`) — 35000 metal, 650000 energy, 130000 hp, speed 24. Heavy plasma range 1000, 10500 dmg (4500 vs shields), 1500 E/shot; banisher 6 s reload; flamethrower range 450. Wreck 17500 / 8750.
 - **Epic Grunt** (`corakt4`) — 7500 metal, 27000 hp, speed 84. Laser range 600, 0.1 s reload, 135 dmg (25 vs air), no energy per shot.
-- **Tyrant** (`corsuperquaker`, new) — hover siege dreadnought: 20000 metal, 550000 energy, 45000 hp, speed 32. Siege cannon range 1850, 1600 dmg (2500 vs shields), 3500 E/shot; close-defense laser range 650, 350 dmg.
+- **Tyrant** (`corsuperquaker`, new) — hover siege dreadnought: 20000 metal, 550000 energy, 45000 hp, speed 32. Siege cannon range 1700, 1600 dmg (2500 vs shields), 3500 E/shot; close-defense laser range 650, 350 dmg.
 - **Core Hunter** (`corhunter`, new) — all-terrain missile mech: 12000 metal, 42000 hp, speed 65. Guided missiles range 500, 0.33 s reload, 650 dmg; shoulder AA range 700, 180 vs air.
 - **Epic Karganeth** (`corkarganetht4`) — 14000 metal, 56000 hp, speed 36. Missiles range 850, 800 dmg; long-range AA range 1050, 750 vs air.
 - **Thermite** (`corthermite`) — buildtime 150000, tech level 3.
@@ -37,6 +37,11 @@ Tyleno's rework of the T3/T4 and scavenger land units of all three factions: new
 - **Epic Goblin** (`leggobt3`) — 4200 metal, 18000 hp, speed 90; semiauto 200 dmg. Wreck 2100 / 1050.
 - All five are added to `leggant`.
 - **Legion base T3 balance** — Shotgun Mech (`legeshotgunmech`) 6500 metal; Heat Ray Mech (`legeheatraymech`) weapon ranges 800 → 900 and 550 → 600.
+
+## 2.5
+- Epic Tumbleweed: self-destruct now uses its own copy of the advanced fusion self-destruct explosion with **1.5× area of effect** (new weapon def `armvadert4_epicselfd`; pcall-guarded with the stock explosion as fallback).
+- Leviathan siege cannon range 2000 → **1850**; Tyrant siege cannon range 1850 → **1700** (both also set as max range).
+- Otherwise a refactor only (helpers renamed, field names as locals): no other balance changes vs 2.4.
 
 ## 2.4
 - Leviathan and Tyrant cost more (Leviathan 16000 → **18000** metal, 450000 → 500000 energy; Tyrant 18000 → **20000** metal, 500000 → 550000 energy; buildtimes +30000).
